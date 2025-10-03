@@ -1,0 +1,15 @@
+FROM php:8.2-fpm
+
+# System deps
+RUN apt-get update && apt-get install -y \
+    git unzip libzip-dev libonig-dev libpng-dev libjpeg-dev libfreetype6-dev \
+    zip curl libxml2-dev mariadb-client default-mysql-client \
+    && docker-php-ext-install pdo_mysql mbstring zip exif pcntl bcmath
+
+# Install composer
+COPY --from=composer:2.6 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+# Ensure www-data owns the app
+RUN usermod -u 1000 www-data || true

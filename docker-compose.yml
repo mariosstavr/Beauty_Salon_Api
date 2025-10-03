@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ./docker/php
+    image: beauty-api-app
+    container_name: beauty-api-app
+    volumes:
+      - ./src:/var/www/html
+      - ./src/vendor:/var/www/html/vendor
+      - ./src/storage:/var/www/html/storage
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+    depends_on:
+      - db
+    networks:
+      - beautynet
+
+  web:
+    image: nginx:alpine
+    container_name: beauty-api-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - beautynet
+
+  db:
+    image: mysql:8.0
+    container_name: beauty-api-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: salon
+      MYSQL_USER: salonuser
+      MYSQL_PASSWORD: salonpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - beautynet
+
+volumes:
+  db_data:
+
+networks:
+  beautynet:
+    driver: bridge
