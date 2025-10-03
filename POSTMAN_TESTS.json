@@ -1,0 +1,81 @@
+{
+"info": {
+"name": "Hair Salon API",
+"schema": "[https://schema.getpostman.com/json/collection/v2.1.0/collection.json](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)"
+},
+"item": \[
+{
+"name": "Register",
+"request": {
+"method": "POST",
+"header": \[
+{ "key": "Content-Type", "value": "application/json" }
+],
+"body": {
+"mode": "raw",
+"raw": "{\n    "name": "Test User",\n    "email": "[test@example.com](mailto:test@example.com)",\n    "password": "password123",\n    "password\_confirmation": "password123"\n}"
+},
+"url": {"raw": "http\://localhost:8000/api/register", "protocol": "http", "host": \["localhost"], "port": "8000", "path": \["api", "register"]}
+}
+},
+{
+"name": "Login",
+"request": {
+"method": "POST",
+"header": \[
+{ "key": "Content-Type", "value": "application/json" }
+],
+"body": {
+"mode": "raw",
+"raw": "{\n    "email": "[test@example.com](mailto:test@example.com)",\n    "password": "password123"\n}"
+},
+"url": {"raw": "http\://localhost:8000/api/login", "protocol": "http", "host": \["localhost"], "port": "8000", "path": \["api", "login"]}
+}
+},
+{
+"name": "Get Specialists",
+"request": {
+"method": "GET",
+"header": \[
+{ "key": "Authorization", "value": "Bearer {{token}}" }
+],
+"url": {"raw": "http\://localhost:8000/api/specialists", "protocol": "http", "host": \["localhost"], "port": "8000", "path": \["api", "specialists"]}
+}
+},
+{
+"name": "Get Services",
+"request": {
+"method": "GET",
+"header": \[
+{ "key": "Authorization", "value": "Bearer {{token}}" }
+],
+"url": {"raw": "http\://localhost:8000/api/services", "protocol": "http", "host": \["localhost"], "port": "8000", "path": \["api", "services"]}
+}
+},
+{
+"name": "Book Appointment",
+"request": {
+"method": "POST",
+"header": \[
+{ "key": "Authorization", "value": "Bearer {{token}}" },
+{ "key": "Content-Type", "value": "application/json" }
+],
+"body": {
+"mode": "raw",
+"raw": "{\n    "specialist\_id": 1,\n    "service\_id": 2,\n    "client\_name": "John Doe",\n    "start\_time": "2025-09-25 14:00:00",\n    "appointment\_end\_time": "2025-09-25 15:00:00"\n}"
+},
+"url": {"raw": "http\://localhost:8000/api/book", "protocol": "http", "host": \["localhost"], "port": "8000", "path": \["api", "book"]}
+}
+},
+{
+"name": "Cancel Appointment",
+"request": {
+"method": "DELETE",
+"header": \[
+{ "key": "Authorization", "value": "Bearer {{token}}" }
+],
+"url": {"raw": "http\://localhost:8000/api/cancel/1", "protocol": "http", "host": \["localhost"], "port": "8000", "path": \["api", "cancel", "1"]}
+}
+}
+]
+}
